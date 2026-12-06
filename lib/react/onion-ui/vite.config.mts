@@ -3,26 +3,29 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import dts from "vite-plugin-dts";
 import * as path from "path";
-import { nxViteTsPaths } from "@nx/vite/plugins/nx-tsconfig-paths.plugin";
-import { nxCopyAssetsPlugin } from "@nx/vite/plugins/nx-copy-assets.plugin";
+import { viteStaticCopy } from "vite-plugin-static-copy";
 
 export default defineConfig(() => ({
 	root: import.meta.dirname,
 	cacheDir: "../../../node_modules/.vite/lib/react/onion-ui",
 	plugins: [
 		react(),
-		nxViteTsPaths(),
-		nxCopyAssetsPlugin([
-			"*.md",
-			"package.json",
-			{ input: "src/lib", glob: "theme.css", output: "." },
-		]),
+		viteStaticCopy({
+			targets: [
+				{ src: "*.md", dest: "." },
+				{ src: "package.json", dest: "." },
+				{ src: "src/lib/theme.css", dest: ".", rename: { stripBase: true } },
+			],
+		}),
 		dts({
 			entryRoot: "src",
 			tsconfigPath: path.join(import.meta.dirname, "tsconfig.lib.json"),
 			pathsToAliases: false,
 		}),
 	],
+	resolve: {
+		tsconfigPaths: true,
+	},
 	// Uncomment this if you are using workers.
 	// worker: {
 	//   plugins: () => [ nxViteTsPaths() ],
