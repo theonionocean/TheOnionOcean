@@ -12,3 +12,5 @@ export * from "./lib/components/dropdown/dropdown";
 export * from "./lib/components/toggle/toggle";
 export * from "./lib/components/toggle-group/toggle-group";
 export * from "./lib/components/select/select";
+export * from "./lib/components/toast/toast";
+export { useToast } from "./lib/components/toast/use-toast";
