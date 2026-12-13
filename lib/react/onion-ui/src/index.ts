@@ -13,4 +13,9 @@ export * from "./lib/components/toggle/toggle";
 export * from "./lib/components/toggle-group/toggle-group";
 export * from "./lib/components/select/select";
 export * from "./lib/components/toast/toast";
+export type {
+	ToastPosition,
+	ToastType,
+	ToastVariant,
+} from "./lib/components/toast/toast-context";
 export { useToast } from "./lib/components/toast/use-toast";
