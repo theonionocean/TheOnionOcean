@@ -1,6 +1,11 @@
 import { createContext } from "react";
 
-export type ToastVariant = "success" | "error" | "warning" | "info";
+export type ToastVariant =
+	| "success"
+	| "error"
+	| "warning"
+	| "info"
+	| "loading";
 export type ToastPosition =
 	| "top-right"
 	| "top-left"
@@ -25,6 +30,14 @@ export type ToastContextType = {
 	duration?: number;
 	addToast: (toast: ToastType) => void;
 	removeToast: (id: string) => void;
+	promiseToast: <T>(
+		promise: Promise<T>,
+		messages: {
+			loading: string;
+			success: string | ((data: T) => string);
+			error: string | ((error: unknown) => string);
+		},
+	) => Promise<T>;
 };
 
 export const ToastContext = createContext<ToastContextType>({
@@ -33,4 +46,5 @@ export const ToastContext = createContext<ToastContextType>({
 	variant: "success",
 	addToast: () => {},
 	removeToast: () => {},
+	promiseToast: () => Promise.reject(new Error("ToastProvider missing")),
 });

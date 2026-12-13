@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
 	ToastContext,
 	type ToastPosition,
@@ -7,7 +7,12 @@ import {
 } from "./toast-context";
 import { useToast } from "./use-toast";
 import { cn } from "../../utils/style";
-import { XIcon } from "lucide-react";
+import {
+	CheckCircleIcon,
+	CircleXIcon,
+	Loader2Icon,
+	XIcon,
+} from "lucide-react";
 
 const DEFAULT_DURATION = 3000;
 
@@ -28,8 +33,53 @@ export function ToastProvider({
 		setToasts((prev) => [...prev, toast]);
 	}
 
+	function updateToast(id: string, toast: Partial<ToastType>) {
+		setToasts((prev) =>
+			prev.map((item) => (item.id === id ? { ...item, ...toast } : item)),
+		);
+	}
+
 	function removeToast(id: string) {
 		setToasts((prev) => prev.filter((x) => x.id !== id));
+	}
+
+	async function promiseToast<T>(
+		promise: Promise<T>,
+		messages: {
+			loading: string;
+			success: string | ((data: T) => string);
+			error: string | ((error: unknown) => string);
+		},
+	) {
+		const id = Math.random().toString(36).substring(2, 15);
+		const resolve = <V,>(message: string | ((value: V) => string), value: V) =>
+			typeof message === "function" ? message(value) : message;
+
+		addToast({
+			id,
+			title: messages.loading,
+			description: "",
+			variant: "loading",
+			position,
+			icon: <Loader2Icon className="size-4 animate-spin" />,
+		});
+
+		try {
+			const data = await promise;
+			updateToast(id, {
+				title: resolve(messages.success, data),
+				variant: "success",
+				icon: <CheckCircleIcon className="size-4" />,
+			});
+			return data;
+		} catch (error) {
+			updateToast(id, {
+				title: resolve(messages.error, error),
+				variant: "error",
+				icon: <CircleXIcon className="size-4" />,
+			});
+			throw error;
+		}
 	}
 
 	return (
@@ -40,6 +90,7 @@ export function ToastProvider({
 				variant,
 				addToast,
 				removeToast,
+				promiseToast,
 				duration,
 			}}
 		>
@@ -49,7 +100,8 @@ export function ToastProvider({
 }
 
 export function Toast() {
-	const { toasts, position, variant, duration, removeToast } = useToast();
+	const { toasts, position, duration, removeToast } = useToast();
+	const timeoutsRef = useRef(new Map<string, number>());
 
 	const positionClass = {
 		"top-right": "top-4 right-4",
@@ -65,6 +117,7 @@ export function Toast() {
 		error: "border-b-danger-500",
 		warning: "border-b-warning-500",
 		info: "border-b-brand-500",
+		loading: "border-b-brand-500",
 	};
 
 	const iconClass = {
@@ -72,14 +125,39 @@ export function Toast() {
 		error: "text-danger-500",
 		warning: "text-warning-500",
 		info: "text-brand-500",
+		loading: "text-brand-500",
 	};
 
 	useEffect(() => {
-		toasts.forEach((toast) => {
-			setTimeout(() => {
+		const timeouts = timeoutsRef.current;
+		const activeIds = new Set(toasts.map((toast) => toast.id));
+
+		for (const [id, timeoutId] of timeouts) {
+			if (!activeIds.has(id)) {
+				window.clearTimeout(timeoutId);
+				timeouts.delete(id);
+			}
+		}
+
+		for (const toast of toasts) {
+			if (toast.variant === "loading") {
+				const existing = timeouts.get(toast.id);
+				if (existing) {
+					window.clearTimeout(existing);
+					timeouts.delete(toast.id);
+				}
+				continue;
+			}
+
+			if (timeouts.has(toast.id)) continue;
+
+			const timeoutId = window.setTimeout(() => {
+				timeouts.delete(toast.id);
 				removeToast(toast.id);
 			}, duration ?? DEFAULT_DURATION);
-		});
+
+			timeouts.set(toast.id, timeoutId);
+		}
 	}, [toasts, removeToast, duration]);
 
 	const isTop = position.startsWith("top");
@@ -116,7 +194,7 @@ export function Toast() {
 						key={toast.id}
 						className={cn(
 							"bg-background flex min-w-72 justify-between gap-2 rounded-md border border-b-4 p-4 transition-[transform,opacity]",
-							variantClass[variant],
+							variantClass[toast.variant],
 							fromEnd > maxDepth
 								? "pointer-events-none z-0 opacity-0"
 								: depthClasses[depth],
@@ -125,7 +203,7 @@ export function Toast() {
 					>
 						<div className="flex items-center gap-2">
 							{toast.icon && (
-								<div className={iconClass[variant]}>{toast.icon}</div>
+								<div className={iconClass[toast.variant]}>{toast.icon}</div>
 							)}
 							<div className="inline-block">
 								<div className="text-xs font-medium">{toast.title}</div>
