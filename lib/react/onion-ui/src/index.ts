@@ -19,3 +19,4 @@ export type {
 	ToastVariant,
 } from "./lib/components/toast/toast-context";
 export { useToast } from "./lib/components/toast/use-toast";
+export * from "./lib/components/aspect-ratio/aspect-ratio";
