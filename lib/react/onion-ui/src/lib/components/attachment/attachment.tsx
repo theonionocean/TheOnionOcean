@@ -11,10 +11,22 @@ type AttachmentMediaVariant = "image" | "default";
 
 export function AttachmentGroup({
 	children,
+	variant = "horizontal",
 	...props
-}: { children: React.ReactNode } & React.HTMLAttributes<HTMLDivElement>) {
+}: {
+	children: React.ReactNode;
+	variant?: AttachmentOrientation;
+} & React.HTMLAttributes<HTMLDivElement>) {
+	const classes = cn(
+		"flex min-w-0 gap-2",
+		variant === "horizontal"
+			? "scroll-fade-x snap-x snap-mandatory flex-row overflow-x-auto overscroll-x-contain py-1 [&>*]:shrink-0 [&>*]:snap-start"
+			: "scroll-fade flex-col overflow-y-auto overscroll-y-contain",
+		props.className,
+	);
+
 	return (
-		<div {...props} className={cn("flex flex-col gap-2", props.className)}>
+		<div {...props} className={classes}>
 			{children}
 		</div>
 	);
@@ -36,7 +48,7 @@ export function Attachment({
 		<div
 			{...props}
 			className={cn(
-				"relative flex min-w-40 items-center gap-2 rounded border border-b-2 border-neutral-700 p-2",
+				"relative flex min-w-40 shrink-0 items-center gap-2 rounded border border-b-2 border-neutral-700 p-2",
 				props.className,
 			)}
 		>
