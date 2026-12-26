@@ -46,7 +46,7 @@ export function Badge({
 					left,
 				)}
 			/>
-			<span className={cn("inline-flex h-full items-center px-2", body)}>
+			<span className={cn("inline-flex gap-1 h-full items-center px-2", body)}>
 				{children}
 			</span>
 			<span
