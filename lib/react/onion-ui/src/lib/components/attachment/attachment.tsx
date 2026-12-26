@@ -1,3 +1,4 @@
+import { cloneElement, isValidElement } from "react";
 import { cn } from "../../utils/style";
 import { Button } from "../button/button";
 
@@ -35,7 +36,7 @@ export function Attachment({
 		<div
 			{...props}
 			className={cn(
-				"flex min-w-40 items-center gap-2 rounded border border-b-2 border-neutral-700 p-2",
+				"relative flex min-w-40 items-center gap-2 rounded border border-b-2 border-neutral-700 p-2",
 				props.className,
 			)}
 		>
@@ -100,17 +101,51 @@ export function AttachmentDescription({
 }
 
 export function AttachmentActions({ children }: { children: React.ReactNode }) {
-	return <div className="flex items-center gap-1">{children}</div>;
+	return (
+		<div className="relative z-20 flex items-center gap-1">{children}</div>
+	);
 }
 
-export function AttachmentAction({ children }: { children: React.ReactNode }) {
+export function AttachmentAction({
+	children,
+	...props
+}: {
+	children: React.ReactNode;
+} & React.ButtonHTMLAttributes<HTMLButtonElement>) {
 	return (
-		<Button variant="ghost" size="icon-xs">
+		<Button variant="ghost" size="icon-xs" {...props}>
 			{children}
 		</Button>
 	);
 }
 
-export function AttachmentTrigger({ render }: { render: React.ReactNode }) {
-	return <div>{render}</div>;
+export function AttachmentTrigger({
+	render,
+	className,
+	type,
+	...props
+}: {
+	render?: React.ReactElement<{ className?: string }>;
+	className?: string;
+} & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+	const classes = cn(
+		"absolute inset-0 z-10 cursor-pointer outline-none",
+		className,
+	);
+
+	if (render && isValidElement(render)) {
+		const renderClassName =
+			typeof render.props === "object" &&
+			render.props !== null &&
+			"className" in render.props
+				? (render.props as { className?: string }).className
+				: undefined;
+
+		return cloneElement(render, {
+			...props,
+			className: cn(classes, renderClassName),
+		});
+	}
+
+	return <button type={type ?? "button"} className={classes} {...props} />;
 }
