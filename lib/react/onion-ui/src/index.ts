@@ -20,3 +20,4 @@ export type {
 } from "./lib/components/toast/toast-context";
 export { useToast } from "./lib/components/toast/use-toast";
 export * from "./lib/components/aspect-ratio/aspect-ratio";
+export * from "./lib/components/attachment/attachment";
