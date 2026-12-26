@@ -1,4 +1,4 @@
-import { cloneElement, isValidElement } from "react";
+import { cloneElement, createContext, isValidElement, useContext } from "react";
 import { cn } from "../../utils/style";
 import { Button } from "../button/button";
 
@@ -8,6 +8,16 @@ type AttachmentSize = "default" | "sm" | "xs";
 type AttachmentOrientation = "horizontal" | "vertical";
 
 type AttachmentMediaVariant = "image" | "default";
+
+type AttachmentContextType = {
+	state: AttachmentState;
+	size: AttachmentSize;
+};
+
+const AttachmentContext = createContext<AttachmentContextType>({
+	state: "idle",
+	size: "default",
+});
 
 export function AttachmentGroup({
 	children,
@@ -44,28 +54,37 @@ export function Attachment({
 	state?: AttachmentState;
 	size?: AttachmentSize;
 } & React.HTMLAttributes<HTMLDivElement>) {
+	const stateClasses = {
+		idle: "bg-background",
+		uploading: "bg-background",
+		processing: "bg-background",
+		error: "border-danger border-b-danger",
+		done: "bg-background",
+	};
+
 	return (
-		<div
-			{...props}
-			className={cn(
-				"relative flex min-w-40 shrink-0 items-center gap-2 rounded border border-b-2 border-neutral-700 p-2",
-				props.className,
-			)}
-		>
-			{children}
-		</div>
+		<AttachmentContext.Provider value={{ state, size }}>
+			<div
+				{...props}
+				className={cn(
+					"relative flex min-w-40 shrink-0 items-center gap-2 rounded border border-b-2 border-neutral-700 p-2",
+					stateClasses[state],
+					props.className,
+				)}
+			>
+				{children}
+			</div>
+		</AttachmentContext.Provider>
 	);
 }
 
 export function AttachmentMedia({
 	children,
-	variant = "default",
 }: {
 	children: React.ReactNode;
 	variant?: AttachmentMediaVariant;
 }) {
-	// TODO: Use size prop (useContext)
-	const size = "default";
+	const { size, state } = useContext(AttachmentContext);
 
 	const sizeClasses = {
 		default: "size-10",
@@ -73,10 +92,19 @@ export function AttachmentMedia({
 		xs: "size-7",
 	};
 
+	const stateClasses = {
+		idle: "bg-muted",
+		uploading: "bg-muted",
+		processing: "bg-muted",
+		error: "bg-danger-100 text-danger",
+		done: "bg-muted",
+	};
+
 	return (
 		<div
 			className={cn(
 				"text-foreground bg-muted flex items-center justify-center rounded",
+				stateClasses[state],
 				sizeClasses[size],
 			)}
 		>
@@ -90,8 +118,7 @@ export function AttachmentContent({ children }: { children: React.ReactNode }) {
 }
 
 export function AttachmentTitle({ children }: { children: React.ReactNode }) {
-	// TODO: Use size prop (useContext)
-	const size = "default";
+	const { size } = useContext(AttachmentContext);
 
 	const sizeClasses = {
 		default: "text-sm font-medium",
@@ -107,8 +134,19 @@ export function AttachmentDescription({
 }: {
 	children: React.ReactNode;
 }) {
+	const { state } = useContext(AttachmentContext);
+	const stateClasses = {
+		idle: "text-muted-foreground",
+		uploading: "text-muted-foreground",
+		processing: "text-muted-foreground",
+		error: "text-danger",
+		done: "text-muted-foreground",
+	};
+
 	return (
-		<span className="text-muted-foreground mt-0.5 text-xs">{children}</span>
+		<span className={cn("mt-0.5 text-xs", stateClasses[state])}>
+			{children}
+		</span>
 	);
 }
 
