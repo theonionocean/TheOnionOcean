@@ -8,6 +8,15 @@ import {
 	useState,
 } from "react";
 import { cn } from "../../utils/style";
+import {
+	Item,
+	ItemActions,
+	ItemContent,
+	ItemGroup,
+	ItemMedia,
+	ItemSeparator,
+	ItemTitle,
+} from "../item/item";
 
 const DropdownContext = createContext({
 	open: false,
@@ -80,44 +89,51 @@ export function DropdownItem({
 	const variantClass = variant === "destructive" ? "text-danger-500" : "";
 
 	return (
-		<div
+		<Item
+			size="xs"
 			className={cn(
-				"flex items-center gap-2 px-2.5 py-1.5 text-neutral-50 hover:rounded-md hover:border-brand-600 hover:border-b hover:bg-brand-900",
+				"hover:border-brand-600 hover:bg-brand-900 w-full gap-2 bg-transparent px-2.5 py-1.5 text-neutral-50 hover:rounded-md hover:border-b",
 				disabledClass,
 				variantClass,
 			)}
 		>
-			{icon && cloneElement(icon, { className: "size-4" })}
-			{children}
-		</div>
+			{icon && (
+				<ItemMedia variant="icon">
+					{cloneElement(icon, { className: "size-4" })}
+				</ItemMedia>
+			)}
+			<ItemContent className="flex-row items-center gap-2">
+				{children}
+			</ItemContent>
+		</Item>
 	);
 }
 
 export function DropdownSeparator() {
-	return <div className="h-px w-full bg-neutral-700" />;
+	return <ItemSeparator />;
 }
 
 export function DropdownLabel({ children }: { children: React.ReactNode }) {
 	return (
-		<div className="pointer-events-none px-2.5 py-1.5 font-bold text-muted-foreground">
+		<ItemTitle className="text-muted-foreground pointer-events-none w-full px-2.5 py-1.5 font-bold">
 			{children}
-		</div>
+		</ItemTitle>
 	);
 }
 
 export function DropdownShortcut({ children }: { children: React.ReactNode }) {
 	return (
-		<div
+		<ItemActions
 			data-slot="dropdown-shortcut"
-			className="ml-auto text-muted-foreground"
+			className="text-muted-foreground ml-auto"
 		>
 			{children}
-		</div>
+		</ItemActions>
 	);
 }
 
 export function DropdownGroup({ children }: { children: React.ReactNode }) {
-	return <div className="">{children}</div>;
+	return <ItemGroup>{children}</ItemGroup>;
 }
 
 export function DropdownSub({ children }: { children: React.ReactNode }) {
@@ -130,9 +146,15 @@ export function DropdownSubTrigger({
 	children: React.ReactNode;
 }) {
 	return (
-		<div className="flex items-center justify-between px-2.5 py-1.5 hover:rounded-md hover:border-brand-600 hover:border-b hover:bg-brand-900">
-			{children} <ChevronRightIcon className="size-4" />
-		</div>
+		<Item
+			size="xs"
+			className="hover:border-brand-600 hover:bg-brand-900 w-full justify-between bg-transparent px-2.5 py-1.5 hover:rounded-md hover:border-b"
+		>
+			<ItemContent className="flex-row items-center">{children}</ItemContent>
+			<ItemActions>
+				<ChevronRightIcon className="size-4" />
+			</ItemActions>
+		</Item>
 	);
 }
 
@@ -189,7 +211,7 @@ export function DropdownCheckboxGroup({
 }: {
 	children: React.ReactNode;
 }) {
-	return <div className="">{children}</div>;
+	return <ItemGroup>{children}</ItemGroup>;
 }
 
 export function DropdownCheckboxItem({
@@ -210,20 +232,28 @@ export function DropdownCheckboxItem({
 		: "";
 
 	return (
-		<button
-			type="button"
-			onClick={() => onCheckedChange(checked)}
+		<Item
+			size="xs"
+			render={<button type="button" onClick={() => onCheckedChange(checked)} />}
 			className={cn(
-				"flex w-full items-center justify-between px-2.5 py-1.5 text-neutral-50 hover:rounded-md hover:border-brand-600 hover:border-b hover:bg-brand-900",
+				"hover:border-brand-600 hover:bg-brand-900 w-full justify-between bg-transparent px-2.5 py-1.5 text-neutral-50 hover:rounded-md hover:border-b",
 				disabledClass,
 			)}
 		>
-			<div className="flex items-center gap-2">
-				{icon && cloneElement(icon, { className: "size-4" })}
+			<ItemContent className="flex-row items-center gap-2">
+				{icon && (
+					<ItemMedia variant="icon">
+						{cloneElement(icon, { className: "size-4" })}
+					</ItemMedia>
+				)}
 				{children}
-			</div>
-			{checked && <Check className="size-4" />}
-		</button>
+			</ItemContent>
+			{checked && (
+				<ItemActions>
+					<Check className="size-4" />
+				</ItemActions>
+			)}
+		</Item>
 	);
 }
 
@@ -240,7 +270,7 @@ export function DropdownRadioGroup({
 		<DropdownRadioGroupContext.Provider
 			value={{ value: value, setValue: onValueChange }}
 		>
-			<div className="">{children}</div>
+			<ItemGroup>{children}</ItemGroup>
 		</DropdownRadioGroupContext.Provider>
 	);
 }
@@ -265,19 +295,27 @@ export function DropdownRadioItem({
 		: "";
 
 	return (
-		<button
-			type="button"
-			onClick={() => setValue(value)}
+		<Item
+			size="xs"
+			render={<button type="button" onClick={() => setValue(value)} />}
 			className={cn(
-				"flex w-full items-center justify-between px-2.5 py-1.5 text-neutral-50 hover:rounded-md hover:border-brand-600 hover:border-b hover:bg-brand-900",
+				"hover:border-brand-600 hover:bg-brand-900 w-full justify-between bg-transparent px-2.5 py-1.5 text-neutral-50 hover:rounded-md hover:border-b",
 				disabledClass,
 			)}
 		>
-			<div className="flex items-center gap-2">
-				{icon && cloneElement(icon, { className: "size-4" })}
+			<ItemContent className="flex-row items-center gap-2">
+				{icon && (
+					<ItemMedia variant="icon">
+						{cloneElement(icon, { className: "size-4" })}
+					</ItemMedia>
+				)}
 				{children}
-			</div>
-			{value === currentValue && <Check className="size-4" />}
-		</button>
+			</ItemContent>
+			{value === currentValue && (
+				<ItemActions>
+					<Check className="size-4" />
+				</ItemActions>
+			)}
+		</Item>
 	);
 }

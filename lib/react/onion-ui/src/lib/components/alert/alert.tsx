@@ -1,4 +1,5 @@
 import { cn } from "../../utils/style";
+import { Item, ItemActions, ItemDescription, ItemTitle } from "../item/item";
 
 export function Alert({
 	children,
@@ -17,25 +18,30 @@ export function Alert({
 	};
 
 	return (
-		<div
+		<Item
+			orientation="vertical"
 			{...props}
 			className={cn(
-				"inline-block gap-0.5 rounded-md border border-b-2 p-2.5",
+				"inline-flex w-auto gap-0.5 rounded-md border border-b-2 p-2.5",
 				variantClasses[variant],
 				props.className,
 			)}
 		>
 			{children}
-		</div>
+		</Item>
 	);
 }
 
 export function AlertTitle({ children }: { children: React.ReactNode }) {
-	return <h3 className="font-medium text-sm">{children}</h3>;
+	return <ItemTitle className="text-sm">{children}</ItemTitle>;
 }
 
 export function AlertDescription({ children }: { children: React.ReactNode }) {
-	return <p className="text-gray-500 text-sm">{children}</p>;
+	return (
+		<ItemDescription className="line-clamp-none text-sm text-gray-500">
+			{children}
+		</ItemDescription>
+	);
 }
 
 export function AlertAction({
@@ -43,11 +49,11 @@ export function AlertAction({
 	...props
 }: { children: React.ReactNode } & React.HTMLAttributes<HTMLDivElement>) {
 	return (
-		<div
-			className={cn("inline-flex items-center gap-1", props.className)}
+		<ItemActions
 			{...props}
+			className={cn("inline-flex gap-1", props.className)}
 		>
 			{children}
-		</div>
+		</ItemActions>
 	);
 }

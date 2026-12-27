@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import { cn } from "../../utils/style";
 import { Field, FieldDescription, FieldLabel } from "../field/field";
+import { ItemContent, ItemTitle } from "../item/item";
 
 export function Checkbox({
 	label,
@@ -25,28 +26,28 @@ export function Checkbox({
 						{...props}
 						id={props.id}
 						className={cn(
-							"peer size-4 cursor-pointer appearance-none rounded-xs border border-neutral-700 border-b-2 checked:border-brand-800 checked:bg-brand-600 not-checked:hover:border-neutral-400 checked:hover:border-brand-800 checked:hover:bg-brand-700 disabled:not-checked:hover:border-neutral-700 disabled:checked:hover:bg-brand-600",
+							"peer checked:border-brand-800 checked:bg-brand-600 checked:hover:border-brand-800 checked:hover:bg-brand-700 disabled:checked:hover:bg-brand-600 size-4 cursor-pointer appearance-none rounded-xs border border-b-2 border-neutral-700 not-checked:hover:border-neutral-400 disabled:not-checked:hover:border-neutral-700",
 							props.className,
 							invalidClasses,
 						)}
 					/>
 					<Check className="pointer-events-none absolute inset-0 m-auto size-3 text-white opacity-0 peer-checked:opacity-100" />
 				</span>
-				<span className="flex min-w-0 flex-col gap-0.5">
-					<span
+				<ItemContent className="gap-0.5">
+					<ItemTitle
 						className={cn(
-							"select-none font-medium text-heading text-sm leading-4",
+							"text-heading line-clamp-none text-sm leading-4 font-medium select-none",
 							invalidClasses,
 						)}
 					>
 						{label}
-					</span>
+					</ItemTitle>
 					{description && (
-						<FieldDescription className="text-neutral-600 text-sm">
+						<FieldDescription className="text-sm text-neutral-600">
 							{description}
 						</FieldDescription>
 					)}
-				</span>
+				</ItemContent>
 			</FieldLabel>
 		</Field>
 	);

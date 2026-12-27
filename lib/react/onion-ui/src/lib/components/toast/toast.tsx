@@ -1,4 +1,14 @@
+import { CheckCircleIcon, CircleXIcon, Loader2Icon, XIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { cn } from "../../utils/style";
+import {
+	Item,
+	ItemActions,
+	ItemContent,
+	ItemDescription,
+	ItemMedia,
+	ItemTitle,
+} from "../item/item";
 import {
 	ToastContext,
 	type ToastPosition,
@@ -6,8 +16,6 @@ import {
 	type ToastVariant,
 } from "./toast-context";
 import { useToast } from "./use-toast";
-import { cn } from "../../utils/style";
-import { CheckCircleIcon, CircleXIcon, Loader2Icon, XIcon } from "lucide-react";
 
 const DEFAULT_DURATION = 3000;
 
@@ -185,10 +193,11 @@ export function Toast() {
 				const depth = Math.min(fromEnd, maxDepth);
 
 				return (
-					<div
+					<Item
 						key={toast.id}
+						variant="outline"
 						className={cn(
-							"bg-background flex min-w-72 justify-between gap-2 rounded-md border border-b-4 p-4 transition-[transform,opacity]",
+							"min-w-72 justify-between gap-2 rounded-md border-b-4 p-4 transition-[transform,opacity]",
 							variantClass[toast.variant],
 							fromEnd > maxDepth
 								? "pointer-events-none z-0 opacity-0"
@@ -196,25 +205,27 @@ export function Toast() {
 							"group-hover:pointer-events-auto group-hover:z-auto group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100",
 						)}
 					>
-						<div className="flex items-center gap-2">
-							{toast.icon && (
-								<div className={iconClass[toast.variant]}>{toast.icon}</div>
-							)}
-							<div className="inline-block">
-								<div className="text-xs font-medium">{toast.title}</div>
-								<div className="text-muted-foreground text-xs">
-									{toast.description}
-								</div>
-							</div>
-						</div>
-						<button
-							type="button"
-							className="cursor-pointer"
-							onClick={() => removeToast(toast.id)}
-						>
-							<XIcon className="h-4 w-4" />
-						</button>
-					</div>
+						{toast.icon && (
+							<ItemMedia variant="icon" className={iconClass[toast.variant]}>
+								{toast.icon}
+							</ItemMedia>
+						)}
+						<ItemContent className="gap-0">
+							<ItemTitle className="text-xs">{toast.title}</ItemTitle>
+							<ItemDescription className="line-clamp-none text-xs">
+								{toast.description}
+							</ItemDescription>
+						</ItemContent>
+						<ItemActions>
+							<button
+								type="button"
+								className="cursor-pointer"
+								onClick={() => removeToast(toast.id)}
+							>
+								<XIcon className="h-4 w-4" />
+							</button>
+						</ItemActions>
+					</Item>
 				);
 			})}
 		</div>

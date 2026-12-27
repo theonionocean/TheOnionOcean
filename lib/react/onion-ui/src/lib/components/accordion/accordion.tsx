@@ -1,6 +1,13 @@
+import { Minus, Plus } from "lucide-react";
 import { createContext, useContext, useState } from "react";
 import { cn } from "../../utils/style";
-import { Minus, Plus } from "lucide-react";
+import {
+	Item,
+	ItemActions,
+	ItemContent,
+	ItemDescription,
+	ItemTitle,
+} from "../item/item";
 
 type AccordionContextType = {
 	openValues: string[];
@@ -94,25 +101,27 @@ export function AccordionTrigger({
 	const { value, open } = useContext(AccordionItemContext);
 
 	return (
-		<button
-			type="button"
-			onClick={() => toggle(value)}
-			{...props}
+		<Item
+			render={<button type="button" onClick={() => toggle(value)} {...props} />}
 			className={cn(
-				"flex w-full items-center justify-between border-b-2 px-3.5 py-3 text-left font-semibold transition-colors duration-300 ease-in-out",
+				"w-full justify-between rounded-none border-0 border-b-2 bg-transparent px-3.5 py-3 text-left font-semibold transition-colors duration-300 ease-in-out",
 				open
-					? "rounded-b border-brand-600 bg-brand-900 text-brand-100"
+					? "border-brand-600 bg-brand-900 text-brand-100 rounded-b"
 					: "border-transparent bg-transparent",
 				props.className,
 			)}
 		>
-			<span>{children}</span>
-			{open ? (
-				<Minus className="ml-8 shrink-0 fill-brand-100" />
-			) : (
-				<Plus className="ml-8 shrink-0 fill-brand-100" />
-			)}
-		</button>
+			<ItemContent>
+				<ItemTitle className="font-semibold">{children}</ItemTitle>
+			</ItemContent>
+			<ItemActions>
+				{open ? (
+					<Minus className="fill-brand-100 ml-8 shrink-0" />
+				) : (
+					<Plus className="fill-brand-100 ml-8 shrink-0" />
+				)}
+			</ItemActions>
+		</Item>
 	);
 }
 
@@ -128,13 +137,15 @@ export function AccordionContent({
 		<div
 			{...props}
 			className={cn(
-				"grid overflow-hidden text-slate-600 text-sm transition-[grid-template-rows] duration-300 ease-in-out",
+				"grid overflow-hidden text-sm text-slate-600 transition-[grid-template-rows] duration-300 ease-in-out",
 				open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
 				props.className,
 			)}
 		>
 			<div className="min-h-0 overflow-hidden">
-				<p className="px-3.5 py-3 pb-3">{children}</p>
+				<ItemDescription className="line-clamp-none px-3.5 py-3 pb-3 text-slate-600">
+					{children}
+				</ItemDescription>
 			</div>
 		</div>
 	);

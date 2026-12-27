@@ -1,5 +1,13 @@
 import { createContext, useContext } from "react";
 import { cn } from "../../utils/style";
+import {
+	ItemActions,
+	ItemContent,
+	ItemDescription,
+	ItemFooter,
+	ItemHeader,
+	ItemTitle,
+} from "../item/item";
 
 type CardSize = "sm" | "md" | "lg" | "xl";
 
@@ -39,7 +47,7 @@ export function Card({
 			<div
 				{...props}
 				className={cn(
-					"rounded-md border border-brand-500 border-b-2 bg-background",
+					"border-brand-500 bg-background rounded-md border border-b-2",
 					sizeClasses[size],
 					props.className,
 				)}
@@ -57,16 +65,16 @@ export function CardHeader({
 	const size = useContext(CardContext);
 
 	return (
-		<div
+		<ItemHeader
 			{...props}
 			className={cn(
-				"grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 border-neutral-700 border-b-2 border-dashed has-[>[data-slot=card-action]]:grid-cols-[1fr_auto]",
+				"grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 border-b-2 border-dashed border-neutral-700 has-[>[data-slot=card-action]]:grid-cols-[1fr_auto]",
 				paddingBottomClasses[size],
 				props.className,
 			)}
 		>
 			{children}
-		</div>
+		</ItemHeader>
 	);
 }
 
@@ -75,15 +83,15 @@ export function CardTitle({
 	...props
 }: { children: React.ReactNode } & React.HTMLAttributes<HTMLDivElement>) {
 	return (
-		<h3
+		<ItemTitle
 			{...props}
 			className={cn(
-				"font-semibold text-lg leading-none tracking-tight",
+				"line-clamp-none text-lg leading-none font-semibold tracking-tight",
 				props.className,
 			)}
 		>
 			{children}
-		</h3>
+		</ItemTitle>
 	);
 }
 
@@ -92,12 +100,15 @@ export function CardDescription({
 	...props
 }: { children: React.ReactNode } & React.HTMLAttributes<HTMLDivElement>) {
 	return (
-		<p
+		<ItemDescription
 			{...props}
-			className={cn("text-muted-foreground text-sm", props.className)}
+			className={cn(
+				"text-muted-foreground line-clamp-none text-sm",
+				props.className,
+			)}
 		>
 			{children}
-		</p>
+		</ItemDescription>
 	);
 }
 
@@ -106,7 +117,7 @@ export function CardAction({
 	...props
 }: { children: React.ReactNode } & React.HTMLAttributes<HTMLDivElement>) {
 	return (
-		<div
+		<ItemActions
 			{...props}
 			data-slot="card-action"
 			className={cn(
@@ -115,7 +126,7 @@ export function CardAction({
 			)}
 		>
 			{children}
-		</div>
+		</ItemActions>
 	);
 }
 
@@ -126,9 +137,12 @@ export function CardContent({
 	const size = useContext(CardContext);
 
 	return (
-		<div {...props} className={cn(paddingTopClasses[size], props.className)}>
+		<ItemContent
+			{...props}
+			className={cn("flex-none", paddingTopClasses[size], props.className)}
+		>
 			{children}
-		</div>
+		</ItemContent>
 	);
 }
 
@@ -139,15 +153,15 @@ export function CardFooter({
 	const size = useContext(CardContext);
 
 	return (
-		<div
+		<ItemFooter
 			{...props}
 			className={cn(
-				"mt-6 flex gap-2 border-neutral-700 border-t-2 border-dashed",
+				"mt-6 flex gap-2 border-t-2 border-dashed border-neutral-700",
 				paddingTopClasses[size],
 				props.className,
 			)}
 		>
 			{children}
-		</div>
+		</ItemFooter>
 	);
 }

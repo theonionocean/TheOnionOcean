@@ -1,9 +1,10 @@
+import { ChevronDown, ChevronUp } from "lucide-react";
 import type React from "react";
 import { createContext, useContext, useState } from "react";
-import { Button } from "../button/button";
 import { cn } from "../../utils/style";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { Button } from "../button/button";
 import { Field, FieldDescription, FieldLabel } from "../field/field";
+import { Item, ItemContent, ItemGroup, ItemTitle } from "../item/item";
 
 type SelectItemType<TValue> = {
 	label: string;
@@ -94,7 +95,7 @@ export function SelectTrigger({
 					onClick={() => setOpen(!open)}
 					{...props}
 					className={cn(
-						"relative flex h-9 w-full justify-between border-brand-800 border-b-2 bg-transparent text-base text-foreground hover:border-brand-700 hover:bg-transparent focus:border-brand-700 focus:outline-2 focus:outline-offset-2 focus:outline-ring active:mb-0 active:translate-y-0 disabled:cursor-not-allowed disabled:border-neutral-400 disabled:text-neutral-500",
+						"border-brand-800 text-foreground hover:border-brand-700 focus:border-brand-700 focus:outline-ring relative flex h-9 w-full justify-between border-b-2 bg-transparent text-base hover:bg-transparent focus:outline-2 focus:outline-offset-2 active:mb-0 active:translate-y-0 disabled:cursor-not-allowed disabled:border-neutral-400 disabled:text-neutral-500",
 						open && (errorMessage ? "border-danger-500" : "border-brand-700"),
 						errorMessage && errorMessageClasses,
 						className,
@@ -102,7 +103,7 @@ export function SelectTrigger({
 				>
 					<span
 						className={cn(
-							"absolute top-0 left-3 -translate-y-1/2 bg-background px-1.5 font-bold text-sm after:content-['_*']",
+							"bg-background absolute top-0 left-3 -translate-y-1/2 px-1.5 text-sm font-bold after:content-['_*']",
 							required && "after:text-danger-500",
 							errorMessage && errorMessageClasses,
 						)}
@@ -143,7 +144,7 @@ export function SelectContent({
 		<div
 			{...props}
 			className={cn(
-				"absolute z-10 left-0 mt-2 h-auto w-full rounded-md border border-brand-800 border-b-2 bg-popover p-1.5 text-popover-foreground",
+				"border-brand-800 bg-popover text-popover-foreground absolute left-0 z-10 mt-2 h-auto w-full rounded-md border border-b-2 p-1.5",
 				props.className,
 			)}
 		>
@@ -153,14 +154,14 @@ export function SelectContent({
 }
 
 export function SelectGroup({ children }: { children: React.ReactNode }) {
-	return <div className="">{children}</div>;
+	return <ItemGroup>{children}</ItemGroup>;
 }
 
 export function SelectLabel({ children }: { children: React.ReactNode }) {
 	return (
-		<div className="pointer-events-none px-2.5 py-1.5 font-bold text-muted-foreground">
+		<ItemTitle className="text-muted-foreground pointer-events-none w-full px-2.5 py-1.5 font-bold">
 			{children}
-		</div>
+		</ItemTitle>
 	);
 }
 
@@ -188,7 +189,8 @@ export function SelectItem<TValue>({
 	}
 
 	return (
-		<div
+		<Item
+			size="xs"
 			role="option"
 			aria-selected={selectedItem?.value === value.value}
 			aria-disabled={disabled}
@@ -201,12 +203,14 @@ export function SelectItem<TValue>({
 				}
 			}}
 			className={cn(
-				"flex items-center gap-2 px-2.5 py-1.5 text-popover-foreground hover:rounded-md hover:bg-primary hover:text-primary-foreground hover:shadow-[inset_0_-1px_0_var(--color-brand-600)]",
+				"text-popover-foreground hover:bg-primary hover:text-primary-foreground w-full cursor-pointer bg-transparent px-2.5 py-1.5 hover:rounded-md hover:shadow-[inset_0_-1px_0_var(--color-brand-600)]",
 				disabledClass,
 				variantClass,
 			)}
 		>
-			{value.label}
-		</div>
+			<ItemContent>
+				<ItemTitle className="font-normal">{value.label}</ItemTitle>
+			</ItemContent>
+		</Item>
 	);
 }

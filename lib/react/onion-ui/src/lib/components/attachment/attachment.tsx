@@ -1,6 +1,15 @@
 import { cloneElement, createContext, isValidElement, useContext } from "react";
 import { cn } from "../../utils/style";
 import { Button } from "../button/button";
+import {
+	Item,
+	ItemActions,
+	ItemContent,
+	ItemDescription,
+	ItemGroup,
+	ItemMedia,
+	ItemTitle,
+} from "../item/item";
 
 type AttachmentState = "idle" | "uploading" | "processing" | "error" | "done";
 type AttachmentSize = "default" | "sm" | "xs";
@@ -28,7 +37,7 @@ export function AttachmentGroup({
 	variant?: AttachmentOrientation;
 } & React.HTMLAttributes<HTMLDivElement>) {
 	const classes = cn(
-		"flex min-w-0 gap-2",
+		"min-w-0 gap-2",
 		variant === "horizontal"
 			? "scroll-fade-x snap-x snap-mandatory flex-row overflow-x-auto overscroll-x-contain py-1 [&>*]:shrink-0 [&>*]:snap-start"
 			: "scroll-fade flex-col overflow-y-auto overscroll-y-contain",
@@ -36,9 +45,9 @@ export function AttachmentGroup({
 	);
 
 	return (
-		<div {...props} className={classes}>
+		<ItemGroup variant={variant} {...props} className={classes}>
 			{children}
-		</div>
+		</ItemGroup>
 	);
 }
 
@@ -64,22 +73,26 @@ export function Attachment({
 
 	return (
 		<AttachmentContext.Provider value={{ state, size }}>
-			<div
+			<Item
+				variant="outline"
+				size={size}
+				orientation={orientation}
 				{...props}
 				className={cn(
-					"relative flex min-w-40 shrink-0 items-center gap-2 rounded border border-b-2 border-neutral-700 p-2",
+					"relative w-auto min-w-40 shrink-0",
 					stateClasses[state],
 					props.className,
 				)}
 			>
 				{children}
-			</div>
+			</Item>
 		</AttachmentContext.Provider>
 	);
 }
 
 export function AttachmentMedia({
 	children,
+	variant = "default",
 }: {
 	children: React.ReactNode;
 	variant?: AttachmentMediaVariant;
@@ -101,20 +114,21 @@ export function AttachmentMedia({
 	};
 
 	return (
-		<div
+		<ItemMedia
+			variant={variant === "image" ? "image" : "icon"}
 			className={cn(
-				"text-foreground bg-muted flex items-center justify-center rounded",
+				"text-foreground rounded",
 				stateClasses[state],
 				sizeClasses[size],
 			)}
 		>
 			{children}
-		</div>
+		</ItemMedia>
 	);
 }
 
 export function AttachmentContent({ children }: { children: React.ReactNode }) {
-	return <div className="flex flex-1 flex-col">{children}</div>;
+	return <ItemContent className="gap-0">{children}</ItemContent>;
 }
 
 export function AttachmentTitle({ children }: { children: React.ReactNode }) {
@@ -126,7 +140,11 @@ export function AttachmentTitle({ children }: { children: React.ReactNode }) {
 		xs: "text-xs",
 	};
 
-	return <span className={cn(sizeClasses[size])}>{children}</span>;
+	return (
+		<ItemTitle className={cn("line-clamp-none w-auto", sizeClasses[size])}>
+			{children}
+		</ItemTitle>
+	);
 }
 
 export function AttachmentDescription({
@@ -144,16 +162,16 @@ export function AttachmentDescription({
 	};
 
 	return (
-		<span className={cn("mt-0.5 text-xs", stateClasses[state])}>
+		<ItemDescription
+			className={cn("mt-0.5 line-clamp-none text-xs", stateClasses[state])}
+		>
 			{children}
-		</span>
+		</ItemDescription>
 	);
 }
 
 export function AttachmentActions({ children }: { children: React.ReactNode }) {
-	return (
-		<div className="relative z-20 flex items-center gap-1">{children}</div>
-	);
+	return <ItemActions className="relative z-20 gap-1">{children}</ItemActions>;
 }
 
 export function AttachmentAction({

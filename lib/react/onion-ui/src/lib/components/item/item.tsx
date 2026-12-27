@@ -5,6 +5,7 @@ type ItemGroupVariant = "horizontal" | "vertical";
 type ItemVariant = "default" | "outline" | "muted";
 type ItemSize = "default" | "sm" | "xs";
 type ItemMediaVariant = "default" | "icon" | "image";
+type ItemOrientation = "horizontal" | "vertical";
 
 type ItemRenderElement = React.ReactElement<{
 	className?: string;
@@ -42,6 +43,7 @@ export function ItemGroup({
 export function Item({
 	variant = "default",
 	size = "default",
+	orientation = "horizontal",
 	render,
 	children,
 	className,
@@ -49,6 +51,7 @@ export function Item({
 }: {
 	variant?: ItemVariant;
 	size?: ItemSize;
+	orientation?: ItemOrientation;
 	render?: ItemRenderElement;
 	children?: React.ReactNode;
 	className?: string;
@@ -65,8 +68,14 @@ export function Item({
 		xs: "gap-1.5 p-1.5",
 	};
 
+	const orientationClasses = {
+		horizontal: "flex-row items-center",
+		vertical: "flex-col items-stretch",
+	};
+
 	const classes = cn(
-		"group/item flex w-full flex-wrap items-center text-sm [&_svg]:size-4",
+		"group/item flex w-full flex-wrap text-sm [&_svg]:size-4",
+		orientationClasses[orientation],
 		"[a&]:hover:bg-muted [a&]:cursor-pointer [a&]:text-inherit [a&]:no-underline [a&]:transition-colors",
 		variantClasses[variant],
 		sizeClasses[size],
@@ -78,6 +87,7 @@ export function Item({
 		"data-slot": "item",
 		"data-variant": variant,
 		"data-size": size,
+		"data-orientation": orientation,
 		className: classes,
 	};
 
