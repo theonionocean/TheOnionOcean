@@ -3,12 +3,12 @@
 Low-level SIMD abstraction layer for DiskANN. Provides portable vector
 operations across multiple ISA backends:
 
-| Backend      | ISA        | Required Features                                |
-|--------------|------------|--------------------------------------------------|
-| **V3**       | x86-64-v3  | AVX2, FMA, F16C                                  |
-| **V4**       | x86-64-v4+ | AVX-512 (F/BW/VL/DQ/VNNI/BITALG/VPOPCNTDQ/VBMI)  |
-| **Neon**     | AArch64    | NEON, dot product                                |
-| **Emulated** | Any        | Scalar fallback                                  |
+| Backend      | ISA        | Required Features                               |
+| ------------ | ---------- | ----------------------------------------------- |
+| **V3**       | x86-64-v3  | AVX2, FMA, F16C                                 |
+| **V4**       | x86-64-v4+ | AVX-512 (F/BW/VL/DQ/VNNI/BITALG/VPOPCNTDQ/VBMI) |
+| **Neon**     | AArch64    | NEON, dot product                               |
+| **Emulated** | Any        | Scalar fallback                                 |
 
 ## Testing
 

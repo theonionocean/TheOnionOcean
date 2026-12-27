@@ -1,11 +1,6 @@
 import { createContext } from "react";
 
-export type ToastVariant =
-	| "success"
-	| "error"
-	| "warning"
-	| "info"
-	| "loading";
+export type ToastVariant = "success" | "error" | "warning" | "info" | "loading";
 export type ToastPosition =
 	| "top-right"
 	| "top-left"

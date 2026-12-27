@@ -7,12 +7,7 @@ import {
 } from "./toast-context";
 import { useToast } from "./use-toast";
 import { cn } from "../../utils/style";
-import {
-	CheckCircleIcon,
-	CircleXIcon,
-	Loader2Icon,
-	XIcon,
-} from "lucide-react";
+import { CheckCircleIcon, CircleXIcon, Loader2Icon, XIcon } from "lucide-react";
 
 const DEFAULT_DURATION = 3000;
 

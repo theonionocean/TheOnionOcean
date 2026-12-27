@@ -17,10 +17,10 @@
 	"direnv.restart.automatic": true,
 	"rust-analyzer.server.path": "rust-analyzer",
 	"terminal.integrated.env.linux": {
-		"PATH": "${env:HOME}/.local/bin:${env:PATH}"
+		"PATH": "${env:HOME}/.nix-profile/bin:${env:HOME}/.local/bin:${env:PATH}"
 	},
 	"terminal.integrated.automationProfile.linux": {
-		"path": "direnv",
-		"args": ["exec", "${workspaceFolder}", "/run/current-system/sw/bin/bash"]
+		"path": "/usr/bin/direnv",
+		"args": ["exec", "${workspaceFolder}", "/usr/bin/bash"]
 	}
 }

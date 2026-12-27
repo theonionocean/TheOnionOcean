@@ -23,9 +23,9 @@ type SelectContextType<TValue = unknown> = {
 
 const SelectContext = createContext<SelectContextType>({
 	open: false,
-	setOpen: () => { },
+	setOpen: () => {},
 	selectedItem: null,
-	setSelectedItem: () => { },
+	setSelectedItem: () => {},
 	items: [],
 	label: "",
 	required: false,
@@ -78,7 +78,8 @@ export function SelectTrigger({
 }: {
 	children: React.ReactNode;
 } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
-	const { open, setOpen, label, required, errorMessage } = useContext(SelectContext);
+	const { open, setOpen, label, required, errorMessage } =
+		useContext(SelectContext);
 	const errorMessageClasses =
 		"text-danger-500 border-danger-500 hover:border-danger-500 focus:border-danger-500 focus:outline-danger-500";
 

@@ -4,14 +4,14 @@
 
 Prutaj Board is the workspace’s first application: an Actix Web service for organizations, projects, teams, tasks, and users. It uses CQRS (`mediatr`), attribute validation (`pass_me`), SurrealDB helpers, and Zitadel introspection—wired in the onion layout described in the [repository README](../../../README.md).
 
-| | |
-|---|---|
-| **Crate** | `prutaj_board` |
-| **Nx project** | `prutaj_board` |
-| **Default bind** | `localhost:5278` (via env) |
-| **API prefix** | `/api/{resource}/…` |
-| **OpenAPI** | [`specification.yml`](specification.yml) |
-| **HTTP client** | [Bruno collection](bruno/Prutaj%20Board%20API) |
+|                  |                                                |
+| ---------------- | ---------------------------------------------- |
+| **Crate**        | `prutaj_board`                                 |
+| **Nx project**   | `prutaj_board`                                 |
+| **Default bind** | `localhost:5278` (via env)                     |
+| **API prefix**   | `/api/{resource}/…`                            |
+| **OpenAPI**      | [`specification.yml`](specification.yml)       |
+| **HTTP client**  | [Bruno collection](bruno/Prutaj%20Board%20API) |
 
 ← [TheOnionOcean](../../../README.md)
 
@@ -47,12 +47,12 @@ Prutaj Board is the workspace’s first application: an Actix Web service for or
 
 Each resource is mounted under its own scope. Pattern:
 
-| Method | Path | Action |
-|--------|------|--------|
-| `POST` | `/api/{resource}/create` | Create |
-| `GET` | `/api/{resource}/get/{id}` | Read by id |
-| `PUT` | `/api/{resource}/update` | Update |
-| `DELETE` | `/api/{resource}/delete` | Delete |
+| Method   | Path                       | Action     |
+| -------- | -------------------------- | ---------- |
+| `POST`   | `/api/{resource}/create`   | Create     |
+| `GET`    | `/api/{resource}/get/{id}` | Read by id |
+| `PUT`    | `/api/{resource}/update`   | Update     |
+| `DELETE` | `/api/{resource}/delete`   | Delete     |
 
 Resources: `organization` · `project` · `team` · `task` · `user`.
 
@@ -122,17 +122,17 @@ Loaded at process start (paths relative to repo root):
 - `infra/prutaj_board/prutaj-board.env`
 - `infra/zitadel/zitadel.env`
 
-| Variable | Purpose |
-|----------|---------|
-| `APP_HOST` / `APP_PORT` | HTTP bind address |
-| `SURREALDB_HOST` | SurrealDB WebSocket host (e.g. `localhost:8000`) |
-| `SURREALDB_USER` / `SURREALDB_PASSWORD` | Root credentials |
-| `SURREALDB_NAMESPACE` / `SURREALDB_NAME` | Namespace and database |
-| `ZITADEL_EXTERNAL_DOMAIN` | Issuer host used for introspection |
-| `ZITADEL_APPLICATION_KEY_ID` | JWT profile key id |
-| `ZITADEL_APPLICATION_KEY` | JWT profile private key |
-| `ZITADEL_APPLICATION_APP_ID` | Application id |
-| `ZITADEL_APPLICATION_CLIENT_ID` | Client id |
+| Variable                                 | Purpose                                          |
+| ---------------------------------------- | ------------------------------------------------ |
+| `APP_HOST` / `APP_PORT`                  | HTTP bind address                                |
+| `SURREALDB_HOST`                         | SurrealDB WebSocket host (e.g. `localhost:8000`) |
+| `SURREALDB_USER` / `SURREALDB_PASSWORD`  | Root credentials                                 |
+| `SURREALDB_NAMESPACE` / `SURREALDB_NAME` | Namespace and database                           |
+| `ZITADEL_EXTERNAL_DOMAIN`                | Issuer host used for introspection               |
+| `ZITADEL_APPLICATION_KEY_ID`             | JWT profile key id                               |
+| `ZITADEL_APPLICATION_KEY`                | JWT profile private key                          |
+| `ZITADEL_APPLICATION_APP_ID`             | Application id                                   |
+| `ZITADEL_APPLICATION_CLIENT_ID`          | Client id                                        |
 
 Start from [`infra/prutaj_board/prutaj-board.env.example`](../../../infra/prutaj_board/prutaj-board.env.example). Do not commit real secrets.
 
@@ -172,18 +172,18 @@ When adding a feature: command/query + handler under `application/features/…`,
 
 ## Explore the API
 
-| Artifact | Use |
-|----------|-----|
-| [`specification.yml`](specification.yml) | OpenAPI 3 contract (utoipa) |
-| [`bruno/Prutaj Board API`](bruno/Prutaj%20Board%20API) | Ready-made requests + env |
+| Artifact                                               | Use                         |
+| ------------------------------------------------------ | --------------------------- |
+| [`specification.yml`](specification.yml)               | OpenAPI 3 contract (utoipa) |
+| [`bruno/Prutaj Board API`](bruno/Prutaj%20Board%20API) | Ready-made requests + env   |
 
 ---
 
 ## Related libraries
 
-| Library | Role in this app |
-|---------|------------------|
-| [mediatr](../../../lib/rust/mediatr/README.md) | Command/query bus |
-| [pass_me](../../../lib/rust/pass_me/README.md) | DTO validation |
-| [surrealdb_extensions](../../../lib/rust/surrealdb_extensions/README.md) | DB context + CRUD |
+| Library                                                                                  | Role in this app        |
+| ---------------------------------------------------------------------------------------- | ----------------------- |
+| [mediatr](../../../lib/rust/mediatr/README.md)                                           | Command/query bus       |
+| [pass_me](../../../lib/rust/pass_me/README.md)                                           | DTO validation          |
+| [surrealdb_extensions](../../../lib/rust/surrealdb_extensions/README.md)                 | DB context + CRUD       |
 | [macros_security_core](../../../lib/rust/macros/security/macros_security_core/README.md) | Role guards on handlers |

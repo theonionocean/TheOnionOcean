@@ -4,15 +4,15 @@
 
 TheOnionOcean is a Cargo + Nx workspace for building HTTP services with a clear onion-style layout: web → application (CQRS) → domain → infrastructure. Apps share libraries for mediation, validation, SurrealDB access, and Zitadel role checks—so each service stays thin and consistent.
 
-| | |
-|---|---|
-| **Language** | Rust 2021 |
-| **HTTP** | Actix Web |
-| **Data** | SurrealDB |
-| **Auth** | Zitadel (introspection) |
-| **Orchestration** | Nx + Bun |
-| **Dev shell** | Nix / direnv |
-| **License** | [MIT](LICENSE-MIT) · [Apache-2.0](LICENSE-Apache-2.0) |
+|                   |                                                       |
+| ----------------- | ----------------------------------------------------- |
+| **Language**      | Rust 2021                                             |
+| **HTTP**          | Actix Web                                             |
+| **Data**          | SurrealDB                                             |
+| **Auth**          | Zitadel (introspection)                               |
+| **Orchestration** | Nx + Bun                                              |
+| **Dev shell**     | Nix / direnv                                          |
+| **License**       | [MIT](LICENSE-MIT) · [Apache-2.0](LICENSE-Apache-2.0) |
 
 ---
 
@@ -35,20 +35,20 @@ TheOnionOcean is a Cargo + Nx workspace for building HTTP services with a clear 
 
 ### Application
 
-| Project | What it does |
-|---------|----------------|
+| Project                                              | What it does                                                                                           |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | [**prutaj_board**](apps/rust/prutaj_board/README.md) | Task-board API: organizations, projects, teams, tasks, and users. OpenAPI + Bruno collection included. |
 
 ### Libraries
 
 Depend on these facades from application code. Supporting crates (`*_core`, `*_macros`, derive helpers) stay internal.
 
-| Project | What it does |
-|---------|----------------|
-| [**mediatr**](lib/rust/mediatr/README.md) | In-process CQRS bus—register handlers, send commands/queries, run validation before handle. |
-| [**pass_me**](lib/rust/pass_me/README.md) | `#[derive(Validate)]` and field attributes (length, email, credit card, async `#[must]`, …). |
-| [**surrealdb_extensions**](lib/rust/surrealdb_extensions/README.md) | WebSocket `DatabaseContext` plus create / read / update / delete helpers (ULID ids, audit-aware). |
-| [**macros_security_core**](lib/rust/macros/security/macros_security_core/README.md) | `#[has_role("…")]` and `require_role` for Zitadel-authenticated Actix handlers. |
+| Project                                                                             | What it does                                                                                      |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [**mediatr**](lib/rust/mediatr/README.md)                                           | In-process CQRS bus—register handlers, send commands/queries, run validation before handle.       |
+| [**pass_me**](lib/rust/pass_me/README.md)                                           | `#[derive(Validate)]` and field attributes (length, email, credit card, async `#[must]`, …).      |
+| [**surrealdb_extensions**](lib/rust/surrealdb_extensions/README.md)                 | WebSocket `DatabaseContext` plus create / read / update / delete helpers (ULID ids, audit-aware). |
+| [**macros_security_core**](lib/rust/macros/security/macros_security_core/README.md) | `#[has_role("…")]` and `require_role` for Zitadel-authenticated Actix handlers.                   |
 
 ---
 
@@ -78,10 +78,10 @@ Depend on these facades from application code. Supporting crates (`*_core`, `*_m
 
 Request path in an app:
 
-1. **Web** — Actix route, auth extractors, OpenAPI annotations  
-2. **Application** — `mediatr` dispatches a command or query; `pass_me` validates  
-3. **Entity** — domain models with audit fields  
-4. **Infrastructure** — SurrealDB via `surrealdb_extensions`, Zitadel via security macros / SDK  
+1. **Web** — Actix route, auth extractors, OpenAPI annotations
+2. **Application** — `mediatr` dispatches a command or query; `pass_me` validates
+3. **Entity** — domain models with audit fields
+4. **Infrastructure** — SurrealDB via `surrealdb_extensions`, Zitadel via security macros / SDK
 
 ---
 
@@ -112,7 +112,7 @@ TheOnionOcean/
 
 ## Prerequisites
 
-- **Nix** + **direnv** (recommended), *or* a recent Rust toolchain, `cargo`, `clippy`, `rustfmt`
+- **Nix** + **direnv** (recommended), _or_ a recent Rust toolchain, `cargo`, `clippy`, `rustfmt`
 - **Docker** / Docker Compose
 - **Bun** (Nx installs and scripts)
 
@@ -171,10 +171,10 @@ Prefer **public facade crates** from apps (`pass_me`, `macros_security_core`, �
 
 ## Infrastructure
 
-| Path | Purpose |
-|------|---------|
+| Path                                       | Purpose                                     |
+| ------------------------------------------ | ------------------------------------------- |
 | [`infra/prutaj_board`](infra/prutaj_board) | SurrealDB Compose stack and application env |
-| [`infra/zitadel`](infra/zitadel) | Zitadel + Caddy (TLS) for local identity |
+| [`infra/zitadel`](infra/zitadel)           | Zitadel + Caddy (TLS) for local identity    |
 
 Env files are loaded by the app at startup (`prutaj-board.env`, `zitadel.env`). Keep secrets out of git; use `.example` files as templates.
 
@@ -182,14 +182,14 @@ Env files are loaded by the app at startup (`prutaj-board.env`, `zitadel.env`). 
 
 ## Documentation map
 
-| Doc | Audience |
-|-----|----------|
-| **This file** | Repo identity, map of projects, bootstrap |
-| [prutaj_board](apps/rust/prutaj_board/README.md) | Running and extending the API |
-| [mediatr](lib/rust/mediatr/README.md) | CQRS registration and dispatch |
-| [pass_me](lib/rust/pass_me/README.md) | Validation attributes and `MustChecker` |
-| [surrealdb_extensions](lib/rust/surrealdb_extensions/README.md) | DB context and CRUD traits |
-| [macros_security_core](lib/rust/macros/security/macros_security_core/README.md) | Role guards on handlers |
+| Doc                                                                             | Audience                                  |
+| ------------------------------------------------------------------------------- | ----------------------------------------- |
+| **This file**                                                                   | Repo identity, map of projects, bootstrap |
+| [prutaj_board](apps/rust/prutaj_board/README.md)                                | Running and extending the API             |
+| [mediatr](lib/rust/mediatr/README.md)                                           | CQRS registration and dispatch            |
+| [pass_me](lib/rust/pass_me/README.md)                                           | Validation attributes and `MustChecker`   |
+| [surrealdb_extensions](lib/rust/surrealdb_extensions/README.md)                 | DB context and CRUD traits                |
+| [macros_security_core](lib/rust/macros/security/macros_security_core/README.md) | Role guards on handlers                   |
 
 ---
 

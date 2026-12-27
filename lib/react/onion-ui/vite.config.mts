@@ -2,7 +2,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import dts from "vite-plugin-dts";
-import * as path from "path";
+import * as path from "node:path";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 
 export default defineConfig(() => ({

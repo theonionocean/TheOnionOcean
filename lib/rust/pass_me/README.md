@@ -4,13 +4,13 @@
 
 Annotate named fields, `#[derive(Validate)]`, then call `validate()` or async `validate_with(checker)`. This crate is the **public facade**—apps should depend on `pass_me` only.
 
-| | |
-|---|---|
-| **Crate** | `pass_me` |
-| **Nx project** | `pass_me` |
-| **Internals** | `pass_me_core`, `pass_me_macros` |
-| **Integrates with** | [mediatr](../mediatr/README.md) handler `validate` |
-| **Used by** | [prutaj_board](../../../apps/rust/prutaj_board/README.md) |
+|                     |                                                           |
+| ------------------- | --------------------------------------------------------- |
+| **Crate**           | `pass_me`                                                 |
+| **Nx project**      | `pass_me`                                                 |
+| **Internals**       | `pass_me_core`, `pass_me_macros`                          |
+| **Integrates with** | [mediatr](../mediatr/README.md) handler `validate`        |
+| **Used by**         | [prutaj_board](../../../apps/rust/prutaj_board/README.md) |
 
 ← [TheOnionOcean](../../../README.md)
 
@@ -30,11 +30,11 @@ Annotate named fields, `#[derive(Validate)]`, then call `validate()` or async `v
 
 ## Crate split
 
-| Crate | Role |
-|-------|------|
-| **pass_me** | Re-exports checkers, `ValidationError`, `MustChecker`, and `Validate` |
-| `pass_me_core` | Runtime implementations (`Email`, `Length`, Luhn credit-card check, …) |
-| `pass_me_macros` | Expands `#[derive(Validate)]` into `validate` / `validate_with` |
+| Crate            | Role                                                                   |
+| ---------------- | ---------------------------------------------------------------------- |
+| **pass_me**      | Re-exports checkers, `ValidationError`, `MustChecker`, and `Validate`  |
+| `pass_me_core`   | Runtime implementations (`Email`, `Length`, Luhn credit-card check, …) |
+| `pass_me_macros` | Expands `#[derive(Validate)]` into `validate` / `validate_with`        |
 
 ---
 
@@ -98,25 +98,25 @@ Typical mediatr wiring: implement `CommandHandler::validate` by calling `command
 
 ## Attribute reference
 
-| Attribute | Behavior |
-|-----------|----------|
-| `#[non_null_or_empty]` | Rejects empty / missing values (`String`, `Option`, `Vec`, …) |
-| `#[null_or_empty]` | Requires empty / missing values (inverse of above) |
-| `#[equal(value = "...")]` | Must equal the literal |
-| `#[not_equal(value = "...")]` | Must not equal the literal |
-| `#[length(min = N, max = M)]` | Inclusive length range |
-| `#[min_length(min = N)]` | Minimum length |
-| `#[max_length(max = N)]` | Maximum length |
-| `#[less_then(value = N)]` | Numeric upper bound (exclusive) |
-| `#[less_then_or_equal(value = N)]` | Numeric upper bound (inclusive) |
-| `#[greater_then(value = N)]` | Numeric lower bound (exclusive) |
-| `#[greater_then_or_equal(value = N)]` | Numeric lower bound (inclusive) |
-| `#[exclusive_between(min = N, max = M)]` | Numeric range, exclusive (`min < x < max`) |
-| `#[inclusive_between(min = N, max = M)]` | Numeric range, inclusive (`min <= x <= max`) |
-| `#[matches(pattern = r"...")]` | Regex must match |
-| `#[email]` | Email format |
-| `#[credit_card]` | Luhn check (spaces/dashes stripped) |
-| `#[must]` | Async rule via `MustChecker::must(field, value)` |
+| Attribute                                | Behavior                                                      |
+| ---------------------------------------- | ------------------------------------------------------------- |
+| `#[non_null_or_empty]`                   | Rejects empty / missing values (`String`, `Option`, `Vec`, …) |
+| `#[null_or_empty]`                       | Requires empty / missing values (inverse of above)            |
+| `#[equal(value = "...")]`                | Must equal the literal                                        |
+| `#[not_equal(value = "...")]`            | Must not equal the literal                                    |
+| `#[length(min = N, max = M)]`            | Inclusive length range                                        |
+| `#[min_length(min = N)]`                 | Minimum length                                                |
+| `#[max_length(max = N)]`                 | Maximum length                                                |
+| `#[less_then(value = N)]`                | Numeric upper bound (exclusive)                               |
+| `#[less_then_or_equal(value = N)]`       | Numeric upper bound (inclusive)                               |
+| `#[greater_then(value = N)]`             | Numeric lower bound (exclusive)                               |
+| `#[greater_then_or_equal(value = N)]`    | Numeric lower bound (inclusive)                               |
+| `#[exclusive_between(min = N, max = M)]` | Numeric range, exclusive (`min < x < max`)                    |
+| `#[inclusive_between(min = N, max = M)]` | Numeric range, inclusive (`min <= x <= max`)                  |
+| `#[matches(pattern = r"...")]`           | Regex must match                                              |
+| `#[email]`                               | Email format                                                  |
+| `#[credit_card]`                         | Luhn check (spaces/dashes stripped)                           |
+| `#[must]`                                | Async rule via `MustChecker::must(field, value)`              |
 
 Attribute spellings (`less_then`, `greater_then`, …) match the macro API as implemented.
 

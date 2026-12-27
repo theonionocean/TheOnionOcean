@@ -107,7 +107,10 @@ export function DropdownLabel({ children }: { children: React.ReactNode }) {
 
 export function DropdownShortcut({ children }: { children: React.ReactNode }) {
 	return (
-		<div data-slot="dropdown-shortcut" className="ml-auto text-muted-foreground">
+		<div
+			data-slot="dropdown-shortcut"
+			className="ml-auto text-muted-foreground"
+		>
 			{children}
 		</div>
 	);

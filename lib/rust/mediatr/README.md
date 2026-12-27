@@ -4,12 +4,12 @@
 
 `mediatr` is a typed command/query bus: register handlers once, then `send_command` / `send_query` from anywhere you hold a `Mediatr` (typically Actix `web::Data`). Optional async validation runs before `handle`, using [pass_me](../pass_me/README.md) error types.
 
-| | |
-|---|---|
-| **Crate** | `mediatr` |
-| **Nx project** | `mediatr` |
-| **Depends on** | `pass_me` |
-| **Used by** | [prutaj_board](../../../apps/rust/prutaj_board/README.md) |
+|                |                                                           |
+| -------------- | --------------------------------------------------------- |
+| **Crate**      | `mediatr`                                                 |
+| **Nx project** | `mediatr`                                                 |
+| **Depends on** | `pass_me`                                                 |
+| **Used by**    | [prutaj_board](../../../apps/rust/prutaj_board/README.md) |
 
 ← [TheOnionOcean](../../../README.md)
 
@@ -37,12 +37,12 @@
 
 ## Core types
 
-| Item | Role |
-|------|------|
-| `Command` / `Query` | Message markers with `type Response = …` |
-| `CommandHandler` / `QueryHandler` | `validate` (default empty) + `handle` |
-| `Mediatr` | Type-map of handlers; `register_*` / `send_*` |
-| `MediatrError` | Missing handler, handler failure, or validation |
+| Item                              | Role                                            |
+| --------------------------------- | ----------------------------------------------- |
+| `Command` / `Query`               | Message markers with `type Response = …`        |
+| `CommandHandler` / `QueryHandler` | `validate` (default empty) + `handle`           |
+| `Mediatr`                         | Type-map of handlers; `register_*` / `send_*`   |
+| `MediatrError`                    | Missing handler, handler failure, or validation |
 
 Handlers are keyed by the message’s `TypeId`. Registering twice for the same message type replaces the previous handler.
 

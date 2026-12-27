@@ -31,7 +31,7 @@ export function FieldDescription({
 	...props
 }: React.InputHTMLAttributes<HTMLInputElement>) {
 	return (
-		<p className={cn("text-neutral-600 text-sm", props.className)}>
+		<p className={cn("text-sm text-neutral-600", props.className)}>
 			{children}
 		</p>
 	);

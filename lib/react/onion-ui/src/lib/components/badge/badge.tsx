@@ -38,21 +38,21 @@ export function Badge({
 	const { body, left, right } = variantClasses[variant];
 
 	return (
-		<span className="inline-flex h-6 items-center font-medium text-xs">
+		<span className="inline-flex h-6 items-center text-xs font-medium">
 			<span
 				aria-hidden
 				className={cn(
-					"block size-0 border-y-12 border-y-transparent border-r-8 border-solid",
+					"block size-0 border-y-12 border-r-8 border-solid border-y-transparent",
 					left,
 				)}
 			/>
-			<span className={cn("inline-flex gap-1 h-full items-center px-2", body)}>
+			<span className={cn("inline-flex h-full items-center gap-1 px-2", body)}>
 				{children}
 			</span>
 			<span
 				aria-hidden
 				className={cn(
-					"block size-0 border-y-12 border-y-transparent border-l-8 border-solid",
+					"block size-0 border-y-12 border-l-8 border-solid border-y-transparent",
 					right,
 				)}
 			/>

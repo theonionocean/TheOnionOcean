@@ -1,66 +1,66 @@
 {
-  "$schema": "./node_modules/nx/schemas/nx-schema.json",
-  "neverConnectToCloud": true,
-  "analytics": false,
-  "plugins": [
-    "@monodon/rust",
-    {
-      "plugin": "@nx/docker",
-      "options": {
-        "buildTarget": {
-          "name": "docker:build"
-        },
-        "runTarget": {
-          "name": "docker:run"
-        }
-      }
-    },
-    {
-      "plugin": "@nx/js/typescript",
-      "options": {
-        "typecheck": {
-          "targetName": "typecheck"
-        }
-      }
-    },
-    {
-      "plugin": "@nx/vite/plugin",
-      "options": {
-        "buildTargetName": "build",
-        "serveTargetName": "serve",
-        "devTargetName": "dev",
-        "previewTargetName": "preview",
-        "serveStaticTargetName": "serve-static",
-        "typecheckTargetName": "typecheck",
-        "buildDepsTargetName": "build-deps",
-        "watchDepsTargetName": "watch-deps"
-      }
-    }
-  ],
-  "release": {
-    "version": {
-      "preVersionCommand": "bunx nx run-many -t build"
-    }
-  },
-  "generators": {
-    "@nx/react": {
-      "library": {
-        "style": "css",
-        "linter": "none",
-        "unitTestRunner": "none"
-      },
-      "application": {
-        "babel": true,
-        "style": "css",
-        "linter": "none",
-        "bundler": "vite"
-      },
-      "component": {
-        "style": "css"
-      }
-    }
-  },
-  "affected": {
-    "legacy": true
-  }
+	"$schema": "./node_modules/nx/schemas/nx-schema.json",
+	"neverConnectToCloud": true,
+	"analytics": false,
+	"plugins": [
+		"@monodon/rust",
+		{
+			"plugin": "@nx/docker",
+			"options": {
+				"buildTarget": {
+					"name": "docker:build"
+				},
+				"runTarget": {
+					"name": "docker:run"
+				}
+			}
+		},
+		{
+			"plugin": "@nx/js/typescript",
+			"options": {
+				"typecheck": {
+					"targetName": "typecheck"
+				}
+			}
+		},
+		{
+			"plugin": "@nx/vite/plugin",
+			"options": {
+				"buildTargetName": "build",
+				"serveTargetName": "serve",
+				"devTargetName": "dev",
+				"previewTargetName": "preview",
+				"serveStaticTargetName": "serve-static",
+				"typecheckTargetName": "typecheck",
+				"buildDepsTargetName": "build-deps",
+				"watchDepsTargetName": "watch-deps"
+			}
+		}
+	],
+	"release": {
+		"version": {
+			"preVersionCommand": "bunx nx run-many -t build"
+		}
+	},
+	"generators": {
+		"@nx/react": {
+			"library": {
+				"style": "css",
+				"linter": "none",
+				"unitTestRunner": "none"
+			},
+			"application": {
+				"babel": true,
+				"style": "css",
+				"linter": "none",
+				"bundler": "vite"
+			},
+			"component": {
+				"style": "css"
+			}
+		}
+	},
+	"affected": {
+		"legacy": true
+	}
 }

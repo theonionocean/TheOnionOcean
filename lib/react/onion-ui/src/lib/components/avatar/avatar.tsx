@@ -81,7 +81,7 @@ export function AvatarFallback({
 		<div
 			{...props}
 			className={cn(
-				"flex size-full items-center justify-center bg-brand-600 text-center text-white",
+				"bg-brand-600 flex size-full items-center justify-center text-center text-white",
 				radiusClasses[size],
 				props.className,
 			)}
@@ -100,7 +100,7 @@ export function AvatarBadge({
 		<div
 			{...props}
 			className={cn(
-				"absolute bottom-0 left-0 outline-2 outline-background",
+				"outline-background absolute bottom-0 left-0 outline-2",
 				badgeSizeClasses[size],
 				badgeRadiusClasses[size],
 				props.className,
@@ -119,7 +119,7 @@ export function AvatarGroup({
 		<div
 			{...props}
 			className={cn(
-				"flex items-center -space-x-2 *:outline-2 *:outline-background",
+				"*:outline-background flex items-center -space-x-2 *:outline-2",
 				props.className,
 			)}
 		>

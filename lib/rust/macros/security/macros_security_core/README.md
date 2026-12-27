@@ -4,13 +4,13 @@
 
 `macros_security_core` is the public facade: import `has_role` and `require_role`, protect routes with a one-line attribute, or check roles manually against an introspected user.
 
-| | |
-|---|---|
-| **Crate** | `macros_security_core` |
-| **Nx project** | `macros_security_core` |
-| **Macro crate** | `macros_security` |
-| **Auth source** | Zitadel Actix introspection (`IntrospectedUser`) |
-| **Used by** | [prutaj_board](../../../../../apps/rust/prutaj_board/README.md) |
+|                 |                                                                 |
+| --------------- | --------------------------------------------------------------- |
+| **Crate**       | `macros_security_core`                                          |
+| **Nx project**  | `macros_security_core`                                          |
+| **Macro crate** | `macros_security`                                               |
+| **Auth source** | Zitadel Actix introspection (`IntrospectedUser`)                |
+| **Used by**     | [prutaj_board](../../../../../apps/rust/prutaj_board/README.md) |
 
 ← [TheOnionOcean](../../../../../README.md)
 
@@ -28,10 +28,10 @@
 
 ## Crate split
 
-| Crate | Role |
-|-------|------|
-| **macros_security_core** | `require_role`; re-exports `#[has_role]` |
-| `macros_security` | Procedural attribute that rewrites the handler |
+| Crate                    | Role                                           |
+| ------------------------ | ---------------------------------------------- |
+| **macros_security_core** | `require_role`; re-exports `#[has_role]`       |
+| `macros_security`        | Procedural attribute that rewrites the handler |
 
 Application code should depend on **macros_security_core** only.
 
@@ -41,9 +41,9 @@ Application code should depend on **macros_security_core** only.
 
 Applied to an Actix handler, the macro:
 
-1. Inserts `IntrospectedUser` as the **first** parameter  
-2. Calls `require_role(&user, "role_name")` before your body  
-3. On failure, returns `403 Forbidden` with a JSON message  
+1. Inserts `IntrospectedUser` as the **first** parameter
+2. Calls `require_role(&user, "role_name")` before your body
+3. On failure, returns `403 Forbidden` with a JSON message
 
 ```
 #[has_role("org_owner")]

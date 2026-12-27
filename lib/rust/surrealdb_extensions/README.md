@@ -4,12 +4,12 @@
 
 Connect once with `DatabaseContext`, then create / read / update / delete through extension traits that speak Surreal’s record API and play nicely with audit fields from `macros_abstraction`.
 
-| | |
-|---|---|
-| **Crate** | `surrealdb_extensions` |
-| **Nx project** | `surrealdb_extensions` |
-| **Engine** | SurrealDB remote WebSocket (`Client`) |
-| **Used by** | [prutaj_board](../../../apps/rust/prutaj_board/README.md) |
+|                |                                                           |
+| -------------- | --------------------------------------------------------- |
+| **Crate**      | `surrealdb_extensions`                                    |
+| **Nx project** | `surrealdb_extensions`                                    |
+| **Engine**     | SurrealDB remote WebSocket (`Client`)                     |
+| **Used by**    | [prutaj_board](../../../apps/rust/prutaj_board/README.md) |
 
 ← [TheOnionOcean](../../../README.md)
 
@@ -28,15 +28,15 @@ Connect once with `DatabaseContext`, then create / read / update / delete throug
 
 ## What it provides
 
-| Piece | Purpose |
-|-------|---------|
+| Piece             | Purpose                                                              |
+| ----------------- | -------------------------------------------------------------------- |
 | `DatabaseContext` | Connect, root sign-in, `use_ns` / `use_db`, expose `Surreal<Client>` |
-| `CreateRecord` | Insert with a generated ULID record id |
-| `ReadRecord` | Select one record by type + id |
-| `ReadAllRecords` | List records of a type |
-| `UpdateRecord` | Update by id (stamps `set_modified`) |
-| `DeleteRecord` | Delete by type + id |
-| `SurrealDbError` | Shared error type for these helpers |
+| `CreateRecord`    | Insert with a generated ULID record id                               |
+| `ReadRecord`      | Select one record by type + id                                       |
+| `ReadAllRecords`  | List records of a type                                               |
+| `UpdateRecord`    | Update by id (stamps `set_modified`)                                 |
+| `DeleteRecord`    | Delete by type + id                                                  |
+| `SurrealDbError`  | Shared error type for these helpers                                  |
 
 Types used with create/update should implement `SurrealValue` and `AuditableEntity`.
 
@@ -77,13 +77,13 @@ let saved = entity.create_record(db, "user").await?;
 let user = User::read_record(db, "user", &id).await?;
 ```
 
-| Trait | Behavior |
-|-------|----------|
-| `CreateRecord` | `db.create((type, ulid)).content(self)` |
-| `ReadRecord` | `db.select((type, id))` |
-| `ReadAllRecords` | Select all of a record type |
-| `UpdateRecord` | `db.update((type, id)).content(…)` after `set_modified("Anonymous")` |
-| `DeleteRecord` | Delete `(type, id)` |
+| Trait            | Behavior                                                             |
+| ---------------- | -------------------------------------------------------------------- |
+| `CreateRecord`   | `db.create((type, ulid)).content(self)`                              |
+| `ReadRecord`     | `db.select((type, id))`                                              |
+| `ReadAllRecords` | Select all of a record type                                          |
+| `UpdateRecord`   | `db.update((type, id)).content(…)` after `set_modified("Anonymous")` |
+| `DeleteRecord`   | Delete `(type, id)`                                                  |
 
 Apply `set_created(actor)` (from `AuditableEntity`) before create when you want real actor names instead of defaults.
 
