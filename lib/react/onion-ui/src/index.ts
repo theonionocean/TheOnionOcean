@@ -23,4 +23,5 @@ export * from "./lib/components/aspect-ratio/aspect-ratio";
 export * from "./lib/components/attachment/attachment";
 export * from "./lib/components/spinner/spinner";
 export * from "./lib/components/item/item";
-export * from "./lib/components/textarea/textarea"
+export * from "./lib/components/textarea/textarea";
+export * from "./lib/components/tooltip/tooltip";
